@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adjustable Cube</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffe6f2;
+      color: deeppink;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 { margin: 15px 0; color: deeppink; }
+    label { margin: 0 5px; font-weight: bold; }
+    input {
+      border: 2px solid deeppink;
+      border-radius: 5px;
+      padding: 3px;
+      width: 70px;
+      text-align: center;
+      color: deeppink;
+      outline: none;
+    }
+    button {
+      background-color: deeppink;
+      color: white;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    button:hover { background-color: hotpink; }
+    canvas {
+      border: 2px solid deeppink;
+      margin-top: 15px;
+      background-color: #fff0f5;
+    }
+  </style>
+</head>
+<body>
+  <h1>💗 Customizable Cube 💗</h1>
+
+  <div style="margin-bottom:10px;">
+    <label>Length: <input id="length" value="100"></label>
+    <label>Width:  <input id="width"  value="100"></label>
+    <label>Height: <input id="height" value="100"></label>
+    <button onclick="drawCube()">Generate Cube</button>
+  </div>
+
+  <canvas id="canvas" width="700" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawCube() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "deeppink";
+      ctx.setLineDash([]);
+
+     
+      let length = Number(document.getElementById("length").value);
+      let width  = Number(document.getElementById("width").value);
+      let height = Number(document.getElementById("height").value);
+
+      if (!isFinite(length) || length <= 0) length = 100;
+      if (!isFinite(width)  || width  <= 0) width  = 100;
+      if (!isFinite(height) || height <= 0) height = 100;
+
+      
+      let projectedWidth  = length + width;
+      let projectedHeight = height + width / 2;
+
+      
+      const padding = 60;
+      const scaleX = (canvas.width  - padding) / projectedWidth;
+      const scaleY = (canvas.height - padding) / projectedHeight;
+      const scale = Math.min(1, scaleX, scaleY);
+
+      length *= scale;
+      width  *= scale;
+      height *= scale;
+
+      projectedWidth  = length + width;
+      projectedHeight = height + width / 2;
+
+      // center the cube
+      const x = (canvas.width  - projectedWidth) / 2;
+      const y = (canvas.height + projectedHeight) / 2;
+
+      // 8 vertices
+      const A = { x: x,                   y: y                };                 
+      const B = { x: x + length,          y: y                };                 
+      const C = { x: x + length,          y: y - height       };                 
+      const D = { x: x,                   y: y - height       };                 
+
+      const E = { x: x + width,           y: y - width / 2    };                 
+      const F = { x: x + length + width,  y: y - width / 2    };                
+      const G = { x: x + length + width,  y: y - height - width / 2 };         
+      const H = { x: x + width,           y: y - height - width / 2 };         
+
+      
+      const edges = [
+        [A, B], [B, C], [C, D], [D, A], 
+        [E, F], [F, G], [G, H], [H, E], 
+        [A, E], [B, F], [C, G], [D, H]  
+      ];
+
+      edges.forEach(([p1, p2]) => drawLine(p1, p2));
+    }
+
+    function drawLine(p1, p2) {
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+    }
+
+   
+    drawCube();
+  </script>
+</body>
+</html>

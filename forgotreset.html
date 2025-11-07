@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mall Parking - Forgot & Reset Password</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #a78bfa; /* purple base */
+      background-image: url("background.jpg"); /* parking lot photo */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Card container */
+    .card {
+      position: relative;
+      background-color: #f5fbee; /* light cream background */
+      width: 480px;
+      padding: 70px 60px 50px;
+      border-radius: 4px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    /* Logo styling */
+    .logo {
+      position: absolute;
+      top: -65px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 200px;
+      height: 200px;
+    }
+
+    /* Title */
+    .card h2 {
+      color: #1e3a8a;
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 70px;
+      margin-bottom: 25px;
+    }
+
+    /* Label */
+    label {
+      display: block;
+      text-align: left;
+      font-weight: 600;
+      color: #111;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    /* Inputs */
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 14px;
+      outline: none;
+      background-color: #fff;
+      margin-bottom: 20px;
+    }
+
+    input:focus {
+      border-color: #6d28d9;
+    }
+
+    /* Buttons */
+    button {
+      background-color: #1e3a8a;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #162e6c;
+    }
+
+    /* Links */
+    .back-link,
+    .buttons a {
+      display: inline-block;
+      font-size: 14px;
+      color: #1e3a8a;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 15px;
+    }
+
+    .back-link:hover,
+    .buttons a:hover {
+      text-decoration: underline;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .card {
+        width: 90%;
+        padding: 50px 30px;
+      }
+
+      .logo {
+        top: -55px;
+        width: 90px;
+        height: 90px;
+      }
+
+      .logo img {
+        width: 80px;
+        height: 80px;
+      }
+    }
+
+    /* Hide inactive section */
+    .section {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+    
+  </style>
+</head>
+<body>
+  <!-- ===== FORGOT PASSWORD PAGE ===== -->
+  <div class="card section active" id="forgot">
+    <div class="logo">
+      <img src="logo1.png" alt="Mall Parking Logo" />
+    </div>
+
+    <h2>Forgot password?</h2>
+
+    <form onsubmit="return showReset();">
+      <label for="email">Enter Email Address:</label>
+      <input type="email" id="email" placeholder="Enter your Email" required>
+      <button type="submit">RESET PASSWORD</button>
+    </form>
+
+    <a href="#" class="back-link" onclick="return showReset();">Back to Login</a>
+  </div>
+
+  <!-- ===== RESET PASSWORD PAGE ===== -->
+  <div class="card section" id="reset">
+    <div class="logo">
+      <img src="logo1.png" alt="Mall Parking Logo" />
+    </div>
+
+    <h2>Reset Password</h2>
+
+    <form>
+      <label for="new-pass">New Password:</label>
+      <input type="password" id="new-pass" placeholder="Enter New password" required>
+
+      <label for="confirm-pass">Confirm New Password:</label>
+      <input type="password" id="confirm-pass" placeholder="Re-Enter New Password" required>
+
+      <div class="buttons">
+        <button type="submit">CONTINUE</button>
+        <a href="#" onclick="return showForgot();">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function showReset() {
+      document.getElementById("forgot").classList.remove("active");
+      document.getElementById("reset").classList.add("active");
+      return false;
+    }
+
+    function showForgot() {
+      document.getElementById("reset").classList.remove("active");
+      document.getElementById("forgot").classList.add("active");
+      return false;
+    }
+  </script>
+</body>
+</html>
